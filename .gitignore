@@ -19,3 +19,8 @@ replay_pid*.log
 # 系统文件
 Thumbs.db
 .DS_Store
+
+# 交付包内的可执行程序与演示库必须随仓库分发（clone 后可直接双击运行）
+!04_可执行程序/GreenLoop-1.0.0.jar
+!04_可执行程序/data/greenloop.db
+!05_界面预览/演示数据/preview.db
