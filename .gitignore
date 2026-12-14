@@ -1,0 +1,21 @@
+# 构建与打包产物
+**/target/
+*.jar
+*.zip
+
+# IDE
+.idea/
+*.iml
+
+# 运行时数据库文件（演示库随包分发，不进版本库）
+*.db
+*.db-wal
+*.db-shm
+
+# JVM 崩溃日志
+hs_err_pid*.log
+replay_pid*.log
+
+# 系统文件
+Thumbs.db
+.DS_Store

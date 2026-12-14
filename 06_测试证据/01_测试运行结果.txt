@@ -1,0 +1,36 @@
+GreenLoop 测试运行结果（Maven / JUnit 5）
+================================================================
+工程：03_源代码\greenloop
+版本：GreenLoop 1.0.0（低碳校园资源循环流转桌面系统 · 完整版）
+工具链：JDK 21.0.10（D:\me\APP） + Maven 3（IDEA 内置）
+命令：mvn -B clean package "-DargLine=-Xms16m -Xmx320m -XX:+UseSerialGC"
+时间：2026-12-14
+结果：Tests run: 59, Failures: 0, Errors: 0, Skipped: 0 —— BUILD SUCCESS
+总耗时：24.564 s（含编译、测试、打 shaded jar）
+
+----------------------------------------------------------------
+按测试类明细
+----------------------------------------------------------------
+  com.greenloop.dao.JdbcItemDaoTest                        6 例  0 失败  1.506 s
+  com.greenloop.integration.AdminIntegrationTest            5 例  0 失败  1.753 s
+  com.greenloop.integration.CirculationFlowIntegrationTest  4 例  0 失败  1.095 s
+  com.greenloop.integration.FlowGuardIntegrationTest        7 例  0 失败  1.424 s
+  com.greenloop.model.ItemTest                              8 例  0 失败  0.026 s
+  com.greenloop.service.AuthServiceTest                    10 例  0 失败  0.754 s
+  com.greenloop.service.ItemServiceTest                    15 例  0 失败  1.474 s
+  com.greenloop.util.PasswordHasherTest                     4 例  0 失败  0.030 s
+  --------------------------------------------------------------
+  合计                                                     59 例  0 失败
+
+----------------------------------------------------------------
+测试层次说明
+----------------------------------------------------------------
+1) 单元测试：Item 实体规则（价格/成色/状态流转合法性）、密码哈希（PBKDF2 加盐一致性）。
+2) DAO / 集成测试：JDBC 物品读写与检索 SQL、账号与权限、流转状态机（同意后其余申请
+   自动置"已拒绝"、重复申请拦截、越权操作拒绝）、管理后台分类与用户管理。
+3) 业务黑盒自测（不在 JUnit 内，另见 04_全功能自测报告.txt）：85 项功能检查点。
+4) 界面交互自测（另见 05_界面交互自测报告.txt）：61 项真实 Swing 组件断言，
+   含登录页演示账号一键登录的点击验证与状态栏提示随页变化的文案断言。
+5) 界面深度自测（另见 06_界面深度自检报告.txt）：44 项逐行选中 + 真实点击落库验证。
+
+结论：四个层次共 249 项检查（59 + 85 + 61 + 44）全部通过，0 失败。
